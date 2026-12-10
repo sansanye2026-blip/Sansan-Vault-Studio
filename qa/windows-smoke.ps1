@@ -4,7 +4,7 @@ param([Parameter(Mandatory=$true)][string]$Installer)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $name = 'Sansan Vault Studio'
-$sha256 = '5258f2f09720819343f2f7bfd93fc1999cd61efb4b788eeda2fba6a95bcf8c06'
+$sha256 = '9198cee651db1f7f925025c5f0751f75b283e7fdac0c622796be72834b0cdd05'
 $library = Join-Path ([Environment]::GetFolderPath('MyPictures')) $name
 if (Test-Path -LiteralPath $library) { throw 'Use a clean Windows test account so its default library is empty.' }
 if (Get-Process -Name $name -ErrorAction SilentlyContinue) { throw 'Another instance of Studio is running.' }
@@ -19,7 +19,7 @@ if ($setup.ExitCode -ne 0) { throw "NSIS exited $($setup.ExitCode)." }
 $exe = Join-Path $installDir "$name.exe"
 if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'Installed EXE missing.' }
 $asarHash = (Get-FileHash -LiteralPath (Join-Path $installDir 'resources\app.asar') -Algorithm SHA256).Hash
-if ($asarHash -ne '699a29686e52b5766f396317aaf485a7926a7d87dfd091e8e6058e64f6de3cae') { throw 'Installed application payload differs from approved build.' }
+if ($asarHash -ne '439c2b3b9fc9cf6cba7cb910a8549ee80e3cf0cf0d70ff724e74c8ee827faea4') { throw 'Installed application payload differs from approved build.' }
 
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
@@ -67,6 +67,9 @@ try {
     Invoke-Button '版本与授权'
     $null = Find-Widget '验证并激活' -Button
     $null = Find-Widget '免费版'
+    $null = Find-Widget '一次买断'
+    $null = Find-Widget '¥69.90'
+    $null = Find-Widget '复制申请码' -Button
     [ordered]@{
         operatingSystem = (Get-CimInstance Win32_OperatingSystem).Caption
         architecture = $env:PROCESSOR_ARCHITECTURE
@@ -77,6 +80,8 @@ try {
         createdLibrary = $true
         importedExampleWith11Shots = $true
         freeLicensePage = $true
+        buyoutPriceCNY = 69.90
+        localDeviceRequestAvailable = $true
     } | ConvertTo-Json
 } finally {
     if (-not $desktopApp.HasExited) {
