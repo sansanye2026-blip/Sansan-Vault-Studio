@@ -1,0 +1,21 @@
+name: Windows 0.4.0 installer smoke
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  native-windows:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install public release and exercise the Windows desktop
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $file = 'Sansan-Vault-Studio-0.4.0-Windows-x64-Setup.exe'
+          $installer = Join-Path $env:RUNNER_TEMP $file
+          $uri = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/v0.4.0/$file"
+          Invoke-WebRequest -UseBasicParsing -Uri $uri -OutFile $installer
+          & .\qa\windows-smoke.ps1 -Installer $installer
