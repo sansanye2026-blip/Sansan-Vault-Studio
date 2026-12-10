@@ -1,5 +1,11 @@
 name: Windows 0.4.0 installer smoke
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      draft_asset_id:
+        description: Optional GitHub release asset ID for testing the frozen draft installer
+        type: string
+        required: false
 permissions:
   contents: read
 jobs:
@@ -10,12 +16,26 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Install public release and exercise the Windows desktop
+      - name: Download public release
+        if: inputs.draft_asset_id == ''
         shell: powershell
         run: |
-          $ErrorActionPreference = 'Stop'
           $file = 'Sansan-Vault-Studio-0.4.0-Windows-x64-Setup.exe'
           $installer = Join-Path $env:RUNNER_TEMP $file
           $uri = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/v0.4.0/$file"
           Invoke-WebRequest -UseBasicParsing -Uri $uri -OutFile $installer
+      - name: Download selected release asset before publication
+        if: inputs.draft_asset_id != ''
+        shell: bash
+        env:
+          ASSET_ID: ${{ inputs.draft_asset_id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$ASSET_ID" =~ ^[0-9]+$ ]]
+          gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$ASSET_ID" > "$RUNNER_TEMP/Sansan-Vault-Studio-0.4.0-Windows-x64-Setup.exe"
+      - name: Verify payload, install and exercise the Windows desktop
+        shell: powershell
+        run: |
+          $installer = Join-Path $env:RUNNER_TEMP 'Sansan-Vault-Studio-0.4.0-Windows-x64-Setup.exe'
           & .\qa\windows-smoke.ps1 -Installer $installer
