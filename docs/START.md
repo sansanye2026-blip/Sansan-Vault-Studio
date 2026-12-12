@@ -1,28 +1,33 @@
-# 第一次使用 Sansan Vault Studio
+# 第一次使用全功能内测版
 
-在 macOS 或 Windows 上准备一个空文件夹作为素材库。选择「先离线使用」后即可开始，也可以点击「体验示例分镜」，用随包附带的短片试一遍。
+从 [0.5.0-beta.1 内测页](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/tag/v0.5.0-beta.1) 选择你的系统。下载后请确认应用名为 **Sansan Vault Studio Beta**。
 
-## 从分镜回到原片
+| 设备 | 下载 |
+| --- | --- |
+| Mac · M 系列芯片 | [Apple Silicon 版 DMG](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/download/v0.5.0-beta.1/Sansan-Vault-Studio-0.5.0-beta.1-mac-arm64.dmg) |
+| Mac · Intel 芯片 | [Intel 版 DMG](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/download/v0.5.0-beta.1/Sansan-Vault-Studio-0.5.0-beta.1-mac-x64.dmg) |
+| Windows x64 | [安装程序](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/download/v0.5.0-beta.1/Sansan-Vault-Studio-0.5.0-beta.1-Windows-x64-Setup.exe) · [便携 ZIP](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/download/v0.5.0-beta.1/Sansan-Vault-Studio-0.5.0-beta.1-Windows-x64-Portable.zip) |
 
-打开「视频分镜库」，进入一部视频。上方是原片，下方按顺序展示分镜。暂停后可以逐帧前进或后退，抓取的静帧保留原片时间，方便回到同一帧。首次使用逐帧和视频转换时，按应用提示下载所需的视频工具。
+Mac 打开 DMG，把 Sansan Vault Studio Beta 拖到「应用程序」。Windows 便携版请先完整解压。Mac 包为本地签名，尚未完成 Apple 公证。Windows 包尚无发行者数字签名。可用 [SHA-256 清单](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/download/v0.5.0-beta.1/SHA256SUMS.txt) 核对文件。
 
-## 从一张图开始处理
+## 建立独立的素材库
 
-从素材库打开图片，点击详情右侧「去处理」。当前图片会自动进入工作台。完成裁切、遮脸或单图深度处理后，可将结果存为新素材，继续保留原图。
+点「使用默认位置」，在系统图片目录下新建 Sansan Vault Studio Beta 素材库。也可以自选文件夹。建议先用素材副本体验，避免让两个版本同时编辑同一个库。
 
-## 连接自己的 AI
+第一次打开可选「先离线使用」。点「体验示例分镜」，试着打开原片、抓取静帧，再从分镜点「来源」回到原片。
 
-在「AI 连接」选择支持的服务，使用自己的 API 凭据，或配置本机的视觉模型。主动调用云端模型时，所选图片的预览会发送给该服务商。第三方模型用量单独结算。
+## 从图片开始处理
 
-## 版本与授权
+打开图片，点右侧「去处理」。当前图会直接进入工作台。拖动裁切选区，按需要设置人脸遮挡或生成单图深度，结果另存为新素材。深度图用于表现相对远近，不能用来精确测距。
 
-| 方案 | 人民币价格 | 可用范围 |
-| --- | --- | --- |
-| 基本版 | 免费 | 素材整理、原片与分镜、自由裁切、单图深度和单图 AI 标注 |
-| 永久完整版 | **¥69.90，一次买断** | 基本版全部功能、批量 AI 检索标注和逐帧深度视频，含同产品后续主要版本 |
+## 一次标注多张图片
 
-当前公开页提供下载和价格，线上购买入口尚未开放。购买时，在「版本与授权」中复制本机设备码发给发行方。收到激活码或授权文件后回到同一页，粘贴或导入即可离线激活。更换电脑时，保留原订单并用新电脑的设备码联系发行方换码。此前已经签发的有效授权仍按原约定使用。
+在「图片」页点「多选」，选中图片，再点「AI 标注所选图片」。可以通过 Ollama 使用本机视觉模型，或在「AI 连接」里填写自选服务的地址、模型与凭据。连接完成后会回到当前选择。确认图片数量、模型和服务地址后才开始标注。
 
-## 反馈
+## 生成深度视频
 
-请在 [GitHub Issues](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/issues) 附上系统版本、Studio 版本和复现步骤。截图中请隐去个人素材、本机路径、授权码和 API 密钥。
+在视频详情点「去处理」，选择深度处理，按需调整输出长边、深度方向和遮脸开关。处理结束可将结果存回素材库。首次使用逐帧定位或转换视频时，请按提示安装 FFmpeg 和 ffprobe。建议先用短片测试。
+
+## 内测与反馈
+
+点侧栏「内测与反馈」，或直接打开 [GitHub Issues](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/issues)。请注明操作系统、芯片型号、Studio 版本、复现步骤和预期结果。公开截图前，请隐去私人素材、文件路径和 API 密钥。

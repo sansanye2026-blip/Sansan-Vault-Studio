@@ -1,38 +1,43 @@
 <div align="center">
-  <img src="docs/images/01-hero-showcase.png" alt="Sansan Vault Studio 实机界面，按文件夹浏览光影参考、收藏和原片" width="100%">
+  <img src="docs/images/01-hero-showcase.png" alt="Sansan Vault Studio 全功能内测版，按文件夹浏览光影参考、收藏和原片" width="100%">
 </div>
 
-# Sansan Vault Studio
+# Sansan Vault Studio · 全功能内测版
 
-给拍片和剪辑的人做的本地素材库。看到喜欢的镜头，逐帧截下画面。下次翻到这张图，一点就能回到原片的同一刻。支持 macOS 和 Windows x64。
+一个给拍片、剪辑和 AI 创作准备的本地素材库。原片、分镜和处理结果放在一起。想找回某个动作时，从截图就能回到原片的同一刻。
 
-*A local media library for filmmakers and editors. Capture a still, jump back to its moment in the source video, and keep your edits with the original.*
+**[下载内测版 0.5.0-beta.1](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/tag/v0.5.0-beta.1)**　·　[首次使用](docs/START.md)　·　[内测图文](docs/PROMO.md)　·　[反馈问题](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/issues)
 
-**[下载 0.4.0](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/tag/v0.4.0)** · [第一次使用](docs/START.md) · [宣传图与中英文文案](docs/PROMO.md)
+## 选择你的设备
 
-## 从一张参考图回到原片
+| 设备 | 下载 |
+| --- | --- |
+| Mac · M 系列芯片 | [Apple Silicon 版 DMG](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/download/v0.5.0-beta.1/Sansan-Vault-Studio-0.5.0-beta.1-mac-arm64.dmg) |
+| Mac · Intel 芯片 | [Intel 版 DMG](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/download/v0.5.0-beta.1/Sansan-Vault-Studio-0.5.0-beta.1-mac-x64.dmg) |
+| Windows x64 | [安装程序](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/download/v0.5.0-beta.1/Sansan-Vault-Studio-0.5.0-beta.1-Windows-x64-Setup.exe) · [便携 ZIP](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/download/v0.5.0-beta.1/Sansan-Vault-Studio-0.5.0-beta.1-Windows-x64-Portable.zip) |
 
-看到想参考的镜头，暂停原片，按上一帧或下一帧微调，再抓取静帧。截图会带着时间码收在这部视频下面。下次翻到它，点详情里的「来源」就能回到同一刻，看动作从哪里开始、镜头怎么走。
+Mac 打开 DMG，把 Sansan Vault Studio Beta 拖到「应用程序」。Windows 便携版请先完整解压。Mac 包为本地签名，尚未完成 Apple 公证。Windows 包尚无发行者数字签名。可用 [SHA-256 清单](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/download/v0.5.0-beta.1/SHA256SUMS.txt) 核对文件。
 
-<img src="docs/images/02-video-storyboard.png" alt="在七张分镜中选中咖啡杯特写，回到原片 00:15.082，可逐帧微调并抓取静帧" width="100%">
+## 从一张分镜回到原片
+
+暂停视频，用上一帧、下一帧微调，再点「抓取静帧」。分镜会带着时间码收在原片下方。下次打开这张图，点「来源」就能回看动作和运镜。
+
+<img src="docs/images/02-video-storyboard.png" alt="从咖啡杯特写回到原片 00:15.082，播放器下方有逐帧按钮和七张带时间的分镜" width="100%">
 
 ## 从这张图直接开始处理
 
-在素材详情点「去处理」，当前图片会进入工作台。可以自由裁切、遮脸、生成单张深度图，并把结果保存为新素材。接入自己的 AI 服务或本地视觉模型后，还能给图片生成检索标签。
+点图片详情右边的「去处理」，工作台会自动带入当前图片。自由裁切、人脸遮挡、单图深度都可以在本机完成。处理结果另存，原图保留。
 
-<img src="docs/images/03-image-workbench.png" alt="自由裁切工作台、原始图像和用同一画面生成的灰度深度图" width="100%">
+<img src="docs/images/03-image-workbench.png" alt="实机自由裁切，以及同一张人像的原图与深度结果" width="100%">
 
-## 选择版本
+## 这次内测，所有功能都能用
 
-| 版本 | 人民币价格 | 权益 |
-| --- | --- | --- |
-| 基本版 | 免费 | 素材库、视频分镜、逐帧抓取、自由裁切、单图深度与单图 AI 标注 |
-| 永久完整版 | **¥69.90，一次买断** | 基本版全部功能，加批量 AI 检索标注和逐帧深度视频，包含同一款 Studio 后续主要版本 |
+- **批量 AI 标注**。多选图片，用自己的视觉模型生成检索标签。如果还没配置模型，连接完成后会回到刚才选中的图片。
+- **逐帧深度视频**。在视频详情中点「去处理」，将整段动作转为灰度深度视频，再存回原片下方。
+- **内测与反馈**。从侧栏查看本版功能，直接前往 GitHub Issues，告诉我遇到了什么。
 
-在「版本与授权」复制本机设备码，取得对应的激活码后即可离线解锁。没有周期扣款。线上购买入口尚未开放。使用自选云端模型时，第三方 API 用量由用户自行结算。
+<img src="docs/images/04-beta-workflow.png" alt="三张参考图的标签示例，以及一段 97 帧雨景视频的原片和实际深度输出" width="100%">
 
-<img src="docs/images/04-plans.png" alt="基本版免费，完整版 69.90 元一次买断，通过本机设备码激活" width="100%">
+默认设置和素材库目录与旧版分开。建议先用素材副本体验。连接云端 AI 时，确认后会向所选服务发送处理所需的图片预览。首次逐帧定位或转换视频时，请按软件提示安装视频组件。
 
-素材库默认保存在本机。主动调用云端 AI 时，当前处理所需的图片预览会发送给你配置的服务商。
-
-宣传图使用 SansanYe 的 AI 影像作品。安装包内置的演示短片另选自 Blender Foundation 的 *Tears of Steel*。[画面来源与署名](docs/CREDITS.md)
+宣传图使用 SansanYe 的 AI 影像作品。随包演示短片节选自 Blender Foundation 的 *Tears of Steel*。[画面来源与署名](docs/CREDITS.md)
