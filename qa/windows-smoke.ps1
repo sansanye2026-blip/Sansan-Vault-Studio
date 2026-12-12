@@ -4,8 +4,13 @@ param([Parameter(Mandatory=$true)][string]$Installer)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $sha256 = (Get-FileHash -LiteralPath $Installer -Algorithm SHA256).Hash
-# Accept only the two frozen installers. The workflow can stage either asset under the same file name.
+# Accept only the frozen installers. The workflow can stage either asset under the same file name.
 switch ($sha256) {
+    '1c121597e1e5397b67d12dbb57efaac9e921cdfdaeae10ecc4a677f4129ece4c' {
+        $beta = $true
+        $name = 'Sansan Vault Studio Beta'
+        $expectedAsar = 'd35883e340e4d985603fbd938e13f2760be640c33cc47f704b29136343e72cc4'
+    }
     'a9c215a10c74ac1364af4bc2114c23ba3883610885ebd0e6c7b4da70e1f26b3e' {
         $beta = $true
         $name = 'Sansan Vault Studio Beta'

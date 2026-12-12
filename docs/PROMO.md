@@ -1,6 +1,6 @@
 # Sansan Vault Studio · 全功能内测
 
-[内测下载](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/tag/v0.5.0-beta.1)　·　[使用指南](START.md)　·　[问题反馈](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/issues)
+[内测下载](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/tag/v0.5.0-beta.2)　·　[使用指南](START.md)　·　[问题反馈](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/issues)
 
 ## 这次更新
 
@@ -18,13 +18,13 @@
 
 Mac 和 Windows 都可以试。欢迎从「内测与反馈」告诉我哪一步用起来不顺手。
 
-[下载 Sansan Vault Studio 全功能内测版](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/tag/v0.5.0-beta.1)
+[下载 Sansan Vault Studio 全功能内测版](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/tag/v0.5.0-beta.2)
 
 ## English
 
 **Sansan Vault Studio · Full-feature beta for Mac and Windows**
 
-Capture a still, jump back to the exact moment in the original video, or start cropping directly from the library. This beta also supports batch tagging with your own vision model and frame-by-frame video depth conversion. [Download the beta](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/tag/v0.5.0-beta.1).
+Capture a still, jump back to the exact moment in the original video, or start cropping directly from the library. This beta also supports batch tagging with your own vision model and frame-by-frame video depth conversion. [Download the beta](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/tag/v0.5.0-beta.2).
 
 ## 四张配图
 

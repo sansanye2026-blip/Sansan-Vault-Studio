@@ -6,17 +6,17 @@
 
 一个给拍片、剪辑和 AI 创作准备的本地素材库。原片、分镜和处理结果放在一起。想找回某个动作时，从截图就能回到原片的同一刻。
 
-**[下载内测版 0.5.0-beta.1](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/tag/v0.5.0-beta.1)**　·　[首次使用](docs/START.md)　·　[内测图文](docs/PROMO.md)　·　[反馈问题](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/issues)
+**[下载内测版 0.5.0-beta.2](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/tag/v0.5.0-beta.2)**　·　[首次使用](docs/START.md)　·　[内测图文](docs/PROMO.md)　·　[反馈问题](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/issues)
 
 ## 选择你的设备
 
 | 设备 | 下载 |
 | --- | --- |
-| Mac · M 系列芯片 | [Apple Silicon 版 DMG](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/download/v0.5.0-beta.1/Sansan-Vault-Studio-0.5.0-beta.1-mac-arm64.dmg) |
-| Mac · Intel 芯片 | [Intel 版 DMG](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/download/v0.5.0-beta.1/Sansan-Vault-Studio-0.5.0-beta.1-mac-x64.dmg) |
-| Windows x64 | [安装程序](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/download/v0.5.0-beta.1/Sansan-Vault-Studio-0.5.0-beta.1-Windows-x64-Setup.exe) · [便携 ZIP](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/download/v0.5.0-beta.1/Sansan-Vault-Studio-0.5.0-beta.1-Windows-x64-Portable.zip) |
+| Mac · M 系列芯片 | [Apple Silicon 版 DMG](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/download/v0.5.0-beta.2/Sansan-Vault-Studio-0.5.0-beta.2-mac-arm64.dmg) |
+| Mac · Intel 芯片 | [Intel 版 DMG](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/download/v0.5.0-beta.2/Sansan-Vault-Studio-0.5.0-beta.2-mac-x64.dmg) |
+| Windows x64 | [安装程序](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/download/v0.5.0-beta.2/Sansan-Vault-Studio-0.5.0-beta.2-Windows-x64-Setup.exe) · [便携 ZIP](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/download/v0.5.0-beta.2/Sansan-Vault-Studio-0.5.0-beta.2-Windows-x64-Portable.zip) |
 
-Mac 打开 DMG，把 Sansan Vault Studio Beta 拖到「应用程序」。Windows 便携版请先完整解压。Mac 包为本地签名，尚未完成 Apple 公证。Windows 包尚无发行者数字签名。可用 [SHA-256 清单](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/download/v0.5.0-beta.1/SHA256SUMS.txt) 核对文件。
+Mac 打开 DMG，把 Sansan Vault Studio Beta 拖到「应用程序」。Windows 便携版请先完整解压。Mac 包为本地签名，尚未完成 Apple 公证。Windows 包尚无发行者数字签名。可用 [SHA-256 清单](https://github.com/sansanye2026-blip/Sansan-Vault-Studio/releases/download/v0.5.0-beta.2/SHA256SUMS.txt) 核对文件。
 
 ## 从一张分镜回到原片
 
