@@ -3,12 +3,24 @@ param([Parameter(Mandatory=$true)][string]$Installer)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
-$name = 'Sansan Vault Studio'
-$sha256 = '9198cee651db1f7f925025c5f0751f75b283e7fdac0c622796be72834b0cdd05'
+$sha256 = (Get-FileHash -LiteralPath $Installer -Algorithm SHA256).Hash
+# Accept only the two frozen installers. The workflow can stage either asset under the same file name.
+switch ($sha256) {
+    'a9c215a10c74ac1364af4bc2114c23ba3883610885ebd0e6c7b4da70e1f26b3e' {
+        $beta = $true
+        $name = 'Sansan Vault Studio Beta'
+        $expectedAsar = 'b4ab4b66db6b8fad2ca97d57e019c1521055603086bd979b135d131d39f1809e'
+    }
+    '9198cee651db1f7f925025c5f0751f75b283e7fdac0c622796be72834b0cdd05' {
+        $beta = $false
+        $name = 'Sansan Vault Studio'
+        $expectedAsar = '439c2b3b9fc9cf6cba7cb910a8549ee80e3cf0cf0d70ff724e74c8ee827faea4'
+    }
+    default { throw 'Installer hash does not match an approved build.' }
+}
 $library = Join-Path ([Environment]::GetFolderPath('MyPictures')) $name
 if (Test-Path -LiteralPath $library) { throw 'Use a clean Windows test account so its default library is empty.' }
 if (Get-Process -Name $name -ErrorAction SilentlyContinue) { throw 'Another instance of Studio is running.' }
-if ((Get-FileHash -LiteralPath $Installer -Algorithm SHA256).Hash -ne $sha256) { throw 'Installer SHA-256 differs from the 0.4.0 release.' }
 
 $testDir = Join-Path ([IO.Path]::GetTempPath()) ('StudioWindowsQA-' + [Guid]::NewGuid().ToString('N'))
 $installDir = Join-Path $testDir 'app'
@@ -19,7 +31,7 @@ if ($setup.ExitCode -ne 0) { throw "NSIS exited $($setup.ExitCode)." }
 $exe = Join-Path $installDir "$name.exe"
 if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'Installed EXE missing.' }
 $asarHash = (Get-FileHash -LiteralPath (Join-Path $installDir 'resources\app.asar') -Algorithm SHA256).Hash
-if ($asarHash -ne '439c2b3b9fc9cf6cba7cb910a8549ee80e3cf0cf0d70ff724e74c8ee827faea4') { throw 'Installed application payload differs from approved build.' }
+if ($asarHash -ne $expectedAsar) { throw 'Installed application payload differs from approved build.' }
 
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
@@ -64,12 +76,16 @@ try {
     $null = Find-Widget '抓取静帧' -Button
     $null = Find-Widget '11 项'
     if (-not (Test-Path -LiteralPath (Join-Path $library 'studio.sqlite3') -PathType Leaf)) { throw 'Library database missing.' }
-    Invoke-Button '版本与授权'
-    $null = Find-Widget '验证并激活' -Button
-    $null = Find-Widget '免费版'
-    $null = Find-Widget '一次买断'
-    $null = Find-Widget '¥69.90'
-    $null = Find-Widget '复制申请码' -Button
+    if ($beta) {
+        Invoke-Button '内测与反馈'
+        $null = Find-Widget '全功能内测版'
+        $null = Find-Widget '连接视觉模型' -Button
+        $null = Find-Widget '打开素材处理' -Button
+        $null = Find-Widget '前往 GitHub 反馈 ↗' -Button
+    } else {
+        Invoke-Button '版本与授权'
+        $null = Find-Widget '复制申请码' -Button
+    }
     [ordered]@{
         operatingSystem = (Get-CimInstance Win32_OperatingSystem).Caption
         architecture = $env:PROCESSOR_ARCHITECTURE
@@ -79,9 +95,9 @@ try {
         nativeWindow = $true
         createdLibrary = $true
         importedExampleWith11Shots = $true
-        freeLicensePage = $true
-        buyoutPriceCNY = 69.90
-        localDeviceRequestAvailable = $true
+        betaCapabilitiesPage = $beta
+        batchTagEntry = $beta
+        depthVideoEntry = $beta
     } | ConvertTo-Json
 } finally {
     if (-not $desktopApp.HasExited) {
