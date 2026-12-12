@@ -2,7 +2,7 @@
 
 ## GitHub 项目简介
 
-给拍片和剪辑的人使用的本地素材库。在原片里逐帧抓取分镜，从素材详情直接裁切或生成深度图。支持 macOS 和 Windows x64。
+给拍片和剪辑的人做的本地素材库。截下一个镜头，随时从分镜跳回原片。也可以从图片直接开始裁切、遮脸或生成深度图。支持 macOS 和 Windows x64。
 
 A local media library for filmmakers and editors. Grab frames from a video, jump from a storyboard still back to its source, and crop or generate depth maps in place. For macOS and Windows x64.
 
@@ -55,9 +55,9 @@ Save a still, then jump back to that exact moment. Sansan Vault Studio brings fr
 
 | 顺序 | 图片 | 替代文字 |
 | --- | --- | --- |
-| 1 | [本地素材库](images/01-hero-showcase.png) | Sansan Vault Studio 黑色素材库界面，按图片和原片整理影片参考。 |
-| 2 | [原片和分镜](images/02-video-storyboard.png) | 左侧为原片播放器，右侧按时间列出六张有片名和时间的分镜。 |
+| 1 | [本地素材库](images/01-hero-showcase.png) | Sansan Vault Studio 实机素材库，按文件夹浏览晚霞、雨景和人像参考。 |
+| 2 | [原片和分镜](images/02-video-storyboard.png) | 左侧为实机播放器，右侧列出操作步骤。下方的七张分镜中，第五张对应原片 00:15.082。 |
 | 3 | [图片处理](images/03-image-workbench.png) | 实机自由裁切工作台，以及同一画面与本机生成的灰度深度图。 |
 | 4 | [版本与价格](images/04-plans.png) | 免费基本版、69.90 元一次买断完整版，以及设备请求码激活流程。 |
 
-配图中影片画面来自 [Tears of Steel](https://mango.blender.org/sharing/)，© Blender Foundation，依据 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 使用。画面经节选、缩放、裁切和排版，深度示例由 Studio 根据原片截图计算。[原作演职员表](https://studio.blender.org/projects/tears-of-steel/pages/credits/)
+宣传图使用 SansanYe 的 AI 短片和创作画面。第三张的灰度深度图由 Studio 在本机生成。[画面来源与随包演示署名](CREDITS.md)
