@@ -6,6 +6,11 @@ $ErrorActionPreference = 'Stop'
 $sha256 = (Get-FileHash -LiteralPath $Installer -Algorithm SHA256).Hash
 # Accept only the frozen installers. The workflow can stage either asset under the same file name.
 switch ($sha256) {
+    '7d2794755d69f26247a50062df81f440e79d9baeb101ee151f5a20a04f9cd860' {
+        $beta = $true
+        $name = 'Sansan Vault Studio Beta'
+        $expectedAsar = '9b512a0272658fb4eca31364b21265021e2bf1a1325000225a67887fd21e439a'
+    }
     '1c121597e1e5397b67d12dbb57efaac9e921cdfdaeae10ecc4a677f4129ece4c' {
         $beta = $true
         $name = 'Sansan Vault Studio Beta'
